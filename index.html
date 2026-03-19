@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Prime - Gestión de Membresía</title>
+    <style>
+        :root {
+            --amz-yellow: #FFD814;
+            --amz-yellow-hover: #F7CA00;
+            --amz-dark: #0F1111;
+            --amz-blue: #007185;
+            --amz-blue-hover: #00505f;
+            --amz-bg: #FFFFFF;
+            --amz-gray: #E7E9EC;
+            --amz-text-light: #565959;
+            --amz-warning-bg: #FDF9EE;
+            --amz-warning-border: #F3D076;
+            --amz-danger: #D32F2F;
+            --success-green: #4CAF50;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f2f4f8;
+            color: var(--amz-dark);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; /* Evitar scroll del cuerpo */
+        }
+
+        /* Contenedor que se adapta y centra la tarjeta */
+        .page-container {
+            width: 100%;
+            height: 100%;
+            max-width: 400px;
+            max-height: 800px;
+            background-color: var(--amz-bg);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Cabecera Común */
+        .card-header {
+            background-color: #232F3E;
+            color: white;
+            padding: 15px 20px;
+            font-weight: 700;
+            font-size: 18px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 20; /* Superior a los botones sticky */
+        }
+
+        /* Contenido Principal Flexible */
+        .card-content {
+            flex: 1;
+            padding: 24px 20px;
+            overflow-y: auto; /* Scroll solo para el contenido */
+            padding-bottom: 20px; /* Espacio antes de los botones */
+        }
+
+        /* Contenedor de Botones Inferior STICKY */
+        .card-buttons {
+            padding: 15px 20px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-top: 1px solid #f0f0f0;
+            position: sticky;
+            bottom: 0;
+            width: 100%;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        p {
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--amz-text-light);
+            margin-bottom: 16px;
+        }
+
+        /* Estilos de Botones Reutilizados */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            font-size: 15px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            margin-bottom: 12px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn:last-child {
+            margin-bottom: 0;
+        }
+
+        .btn-primary {
+            background-color: var(--amz-yellow);
+            color: var(--amz-dark);
+            border-color: #FCD200;
+            box-shadow: 0 2px 5px rgba(213,217,217,0.5);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--amz-yellow-hover);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--amz-dark);
+            border: 1px solid #D5D9D9;
+            box-shadow: 0 2px 5px rgba(213,217,217,0.5);
+        }
+
+        .btn-secondary:hover {
+            background-color: #F7FAFA;
+        }
+
+        /* Tarjeta de Info de Plan Reutilizada */
+        .info-card {
+            border: 1px solid var(--amz-gray);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .info-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-label {
+            font-weight: 600;
+        }
+
+        /* Caja de Advertencia Reutilizada */
+        .warning-box {
+            background-color: var(--amz-warning-bg);
+            border: 1px solid var(--amz-warning-border);
+            border-radius: 4px;
+            padding: 12px 12px 12px 36px;
+            font-size: 13px;
+            color: var(--amz-dark);
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .warning-box::before {
+            content: "!";
+            position: absolute;
+            left: 12px;
+            top: 12px;
+            color: #C45500;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        /* Imagen del Perrito con Cajas (Reutilizada) */
+        .doggo-image-container {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .doggo-image-container img {
+            max-width: 300px;
+            height: auto;
+        }
+
+        /* Pantalla de éxito con check (Nueva) */
+        #section-success-inner {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            padding-top: 40px;
+        }
+        .success-check-wrapper {
+            border: 6px solid var(--success-green);
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .success-check-mark {
+            color: var(--success-green);
+            font-size: 70px;
+            line-height: 1;
+            font-weight: bold;
+        }
+        .success-title {
+            color: var(--amz-dark);
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .success-message {
+            color: var(--amz-text-light);
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 40px;
+            padding: 0 10px;
+        }
+
+        /* Control de visualización de secciones */
+        .section {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+        }
+        .section.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-container">
+    <div class="card-header">
+        Amazon Prime
+    </div>
+
+    <div id="section-manage" class="section active">
+        <div class="card-content">
+            <h1>Hola, Hannah</h1>
+            <p>Aquí puedes gestionar los detalles de tu membresía Prime.</p>
+
+            <div class="info-card">
+                <div class="info-row">
+                    <span class="info-label">Plan actual:</span>
+                    <span>Mensual ($12.99)</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Próxima renovación:</span>
+                    <span>Marzo 22, 2022</span>
+                </div>
+            </div>
+        </div>
+        <div class="card-buttons">
+            <button class="btn btn-primary" onclick="alert('Funcionalidad de gestión no implementada.')">Gestionar mi membresía</button>
+            <button class="btn btn-secondary" onclick="showSectionConfirm()">Cancelar membresía</button>
+        </div>
+    </div>
+
+    <div id="section-confirm" class="section">
+        <div class="card-content">
+            <h1>Confirmar cancelación</h1>
+            <p>Si cancelas, dejarás de tener acceso a envío gratis, Prime Video y otros beneficios exclusivos.</p>
+
+            <div class="doggo-image-container">
+                <img src="images/amazon.png" alt="Perrito con cajas Amazon">
+            </div>
+
+            <div class="warning-box">
+                Tus beneficios se mantendrán activos hasta tu próxima fecha de facturación (Marzo 22, 2022). No se te cobrará de nuevo.
+            </div>
+        </div>
+        <div class="card-buttons">
+            <button class="btn btn-primary" onclick="showSectionSuccess()">Confirmar cancelación</button>
+            <button class="btn btn-secondary" onclick="showSectionManage()">Mantener mi membresía</button>
+        </div>
+    </div>
+
+    <div id="section-success" class="section">
+        <div class="card-content" id="section-success-inner">
+            <div class="success-check-wrapper">
+                <span class="success-check-mark">✓</span>
+            </div>
+            <div class="success-title">¡Cancelación Completada!</div>
+            <div class="success-message">Tu membresía Prime ha sido cancelada exitosamente. Seguirás teniendo acceso a los beneficios hasta el 22 de marzo de 2022.</div>
+        </div>
+        <div class="card-buttons">
+            <a href="https://www.amazon.com/" class="btn btn-primary">Volver a Amazon</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function hideAllSections() {
+        const sections = document.querySelectorAll('.section');
+        sections.forEach(section => {
+            section.classList.remove('active');
+        });
+    }
+
+    function showSectionManage() {
+        hideAllSections();
+        document.getElementById('section-manage').classList.add('active');
+    }
+
+    function showSectionConfirm() {
+        hideAllSections();
+        document.getElementById('section-confirm').classList.add('active');
+    }
+
+    function showSectionSuccess() {
+        hideAllSections();
+        document.getElementById('section-success').classList.add('active');
+    }
+</script>
+
+</body>
+</html>
