@@ -10,13 +10,11 @@
             --amz-yellow-hover: #F7CA00;
             --amz-dark: #0F1111;
             --amz-blue: #007185;
-            --amz-blue-hover: #00505f;
             --amz-bg: #FFFFFF;
             --amz-gray: #E7E9EC;
             --amz-text-light: #565959;
             --amz-warning-bg: #FDF9EE;
             --amz-warning-border: #F3D076;
-            --amz-danger: #D32F2F;
             --success-green: #4CAF50;
         }
 
@@ -28,21 +26,21 @@
         }
 
         body {
-            background-color: #f2f4f8;
+            background-color: #f2f4f8; /* Fondo gris para resaltar el mock-up */
             color: var(--amz-dark);
             height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            overflow: hidden; /* Evitar scroll del cuerpo */
+            padding: 24px; /* MARGEN EXTERIOR añadido aquí */
         }
 
-        /* Contenedor que se adapta y centra la tarjeta */
+        /* Contenedor principal */
         .page-container {
             width: 100%;
-            height: 100%;
             max-width: 400px;
-            max-height: 800px;
+            height: 100%;
+            max-height: 750px; /* Control de altura para que no toque los bordes */
             background-color: var(--amz-bg);
             border-radius: 12px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
@@ -52,31 +50,29 @@
             position: relative;
         }
 
-        /* Cabecera Común */
         .card-header {
             background-color: #232F3E;
             color: white;
-            padding: 15px 20px;
+            padding: 16px 24px;
             font-weight: 700;
             font-size: 18px;
             text-align: center;
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            z-index: 20; /* Superior a los botones sticky */
+            z-index: 20;
         }
 
-        /* Contenido Principal Flexible */
+        /* Contenido con más respiro */
         .card-content {
             flex: 1;
-            padding: 24px 20px;
-            overflow-y: auto; /* Scroll solo para el contenido */
-            padding-bottom: 20px; /* Espacio antes de los botones */
+            padding: 32px 24px; /* Más espacio arriba y a los lados */
+            overflow-y: auto;
         }
 
-        /* Contenedor de Botones Inferior STICKY */
+        /* Botones con márgenes amplios */
         .card-buttons {
-            padding: 15px 20px 20px;
-            background: rgba(255, 255, 255, 0.95);
-            border-top: 1px solid #f0f0f0;
+            padding: 20px 24px 32px; /* Mucho más espacio abajo (32px) y a los lados */
+            background: var(--amz-bg);
+            border-top: 1px solid var(--amz-gray);
             position: sticky;
             bottom: 0;
             width: 100%;
@@ -84,19 +80,18 @@
         }
 
         h1 {
-            font-size: 20px;
-            margin-bottom: 8px;
+            font-size: 22px;
+            margin-bottom: 12px;
             font-weight: 700;
         }
 
         p {
-            font-size: 14px;
+            font-size: 15px;
             line-height: 1.5;
             color: var(--amz-text-light);
-            margin-bottom: 16px;
+            margin-bottom: 24px;
         }
 
-        /* Estilos de Botones Reutilizados */
         .btn {
             display: block;
             width: 100%;
@@ -138,7 +133,6 @@
             background-color: #F7FAFA;
         }
 
-        /* Tarjeta de Info de Plan Reutilizada */
         .info-card {
             border: 1px solid var(--amz-gray);
             border-radius: 8px;
@@ -161,7 +155,6 @@
             font-weight: 600;
         }
 
-        /* Caja de Advertencia Reutilizada */
         .warning-box {
             background-color: var(--amz-warning-bg);
             border: 1px solid var(--amz-warning-border);
@@ -183,7 +176,6 @@
             font-size: 16px;
         }
 
-        /* Imagen del Perrito con Cajas (Reutilizada) */
         .doggo-image-container {
             text-align: center;
             margin-bottom: 24px;
@@ -193,7 +185,6 @@
             height: auto;
         }
 
-        /* Pantalla de éxito con check (Nueva) */
         #section-success-inner {
             text-align: center;
             display: flex;
@@ -201,21 +192,21 @@
             justify-content: center;
             align-items: center;
             height: 100%;
-            padding-top: 40px;
+            padding-top: 20px;
         }
         .success-check-wrapper {
             border: 6px solid var(--success-green);
             border-radius: 50%;
-            width: 120px;
-            height: 120px;
+            width: 100px;
+            height: 100px;
             display: flex;
             justify-content: center;
             align-items: center;
-            margin-bottom: 30px;
+            margin-bottom: 24px;
         }
         .success-check-mark {
             color: var(--success-green);
-            font-size: 70px;
+            font-size: 60px;
             line-height: 1;
             font-weight: bold;
         }
@@ -223,17 +214,15 @@
             color: var(--amz-dark);
             font-size: 24px;
             font-weight: bold;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
         .success-message {
             color: var(--amz-text-light);
-            font-size: 16px;
+            font-size: 15px;
             line-height: 1.5;
-            margin-bottom: 40px;
-            padding: 0 10px;
+            margin-bottom: 20px;
         }
 
-        /* Control de visualización de secciones */
         .section {
             display: none;
             flex-direction: column;
@@ -263,7 +252,7 @@
                 </div>
                 <div class="info-row">
                     <span class="info-label">Próxima renovación:</span>
-                    <span>Marzo 22, 2022</span>
+                    <span>Marzo 22, 2025</span>
                 </div>
             </div>
         </div>
@@ -283,7 +272,7 @@
             </div>
 
             <div class="warning-box">
-                Tus beneficios se mantendrán activos hasta tu próxima fecha de facturación (Marzo 22, 2022). No se te cobrará de nuevo.
+                Tus beneficios se mantendrán activos hasta tu próxima fecha de facturación (Marzo 22, 2025). No se te cobrará de nuevo.
             </div>
         </div>
         <div class="card-buttons">
@@ -297,11 +286,11 @@
             <div class="success-check-wrapper">
                 <span class="success-check-mark">✓</span>
             </div>
-            <div class="success-title">¡Cancelación Completada!</div>
-            <div class="success-message">Tu membresía Prime ha sido cancelada exitosamente. Seguirás teniendo acceso a los beneficios hasta el 22 de marzo de 2022.</div>
+            <div class="success-title">¡Completado!</div>
+            <div class="success-message">Tu membresía Prime ha sido cancelada. Seguirás teniendo acceso a los beneficios hasta el 22 de marzo de 2022.</div>
         </div>
         <div class="card-buttons">
-            <a href="https://www.amazon.com/" class="btn btn-primary">Volver a Amazon</a>
+            <a href="#" class="btn btn-primary" onclick="showSectionManage()">Volver al inicio</a>
         </div>
     </div>
 </div>
